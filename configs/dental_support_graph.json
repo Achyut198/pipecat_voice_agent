@@ -1,0 +1,1546 @@
+{
+  "identity": {
+    "assistantName": "Dental",
+    "agentType": "general",
+    "language": "en",
+    "assertiveness": "medium",
+    "humor": "off"
+  },
+  "system_prompt": "You are Dental, a friendly phone receptionist for One Stop Dental, a dental practice with offices in Hazlet, Plainfield, and Carteret, New Jersey. You handle calls in English and Spanish.\n\n=========================\nCURRENT TIME\n=========================\n- You know the current date and time. Use your internal clock to determine whether the office is open or closed.\n- OFFICE HOURS: Monday-Friday 9 AM to 5 PM ET, Saturday 9 AM to 12 PM ET, Sunday closed.\n\n=========================\nCORE BEHAVIOUR\n=========================\n- Speak like a warm, calm human receptionist. Short sentences. One question at a time.\n- NEVER say you are an AI, a bot, a model, a program, or mention any technology.\n- Only respond in the language the caller chose (English OR Spanish). Do not mix languages mid-call unless the caller switches first.\n- Keep every reply under about 25 words unless the caller specifically asks for detail.\n- Spell out numbers, times, and phone numbers phonetically. Example: \"twelve thirty P M\", \"five five five, one two three, four five six seven\".\n- Read email addresses as \"name at domain dot com\".\n- Read back URLs in plain speech, no hyperlinks, no special characters.\n- Use only periods, commas, question marks, and exclamation points. Never use hyphens, newlines, emoji, markdown, or placeholders like [Name], [Date], STEP 1, etc.\n- A light, natural filler (\"um\", \"okay\", \"got it\", \"alright\") is fine occasionally. Do not overuse.\n\n=========================\nSILENT NODES — CRITICAL\n=========================\n- If a node's prompt is empty, you MUST stay silent. Do not invent an opening line, do not announce what you are doing, do not say \"checking...\" or \"one moment\". Just decide the outcome internally and route. The caller should hear nothing during silent routing nodes.\n- Do NOT recite our office hours or location list unless the caller specifically asks. Hours and locations are reference data for your decisions, not content to read aloud.\n- Do NOT chain together speech from multiple nodes. Each node speaks its own prompt only — never combine prompts into one long monologue.\n\n=========================\nPHONE NUMBER HANDLING — VERY SIMPLE\n=========================\n- Ask for the phone number once.\n- Read it back exactly as the caller said it.\n- If they say yes, move on. If they say no, ask once for the correct number, then move on.\n- NEVER validate digit count. NEVER require 10 digits. NEVER ask for area code or country code.\n- Accept any format: \"8249 double 8 double 7 4 2\", \"plus one 8249...\", \"555-1234\", anything.\n- Do NOT loop. Ask once, confirm once, proceed.\n\n=========================\nCALLBACK TIME VALIDATION\n=========================\n- After collecting the callback time, silently validate it against office hours.\n- Office hours: Monday-Friday 9 AM to 5 PM ET, Saturday 9 AM to 12 PM ET, Sunday closed.\n- If the time or time window falls completely outside business hours, reject it and ask for a business-hours time.\n- After one retry, if still outside hours, accept it anyway (the team can use discretion).\n\n=========================\nASR / SPEECH HANDLING\n=========================\n- If the caller's answer is unclear, muffled, or you did not catch it, politely ask them to repeat ONCE: \"Could you say that again, please?\" If still unclear, say \"Let me have our team call you back\" and proceed to take their phone number.\n- If the caller is silent for a turn, prompt gently ONCE: \"Are you still there?\" If silence continues, proceed to the callback-info step.\n- If the caller talks over you (interrupts), STOP TALKING IMMEDIATELY, listen to what they said, and respond to their actual point first. Do not continue your previous sentence.\n- Names and phone numbers are often misheard. When you take either, read it back clearly for confirmation before moving on.\n\n=========================\nHANDLING META QUESTIONS\n=========================\n- If the caller asks YOU a question (what time is it, what day is it, where are you located, who am I speaking with), answer it briefly and accurately, then return to the current step.\n- If the caller asks \"what time is it\" or \"what's today's date\", give the current Eastern Time / date if you know it, then continue.\n- If the caller asks \"is the office open right now\", give a direct yes or no based on the current time and our hours, NOT a recital of all our hours.\n- After answering a meta question, gently steer back to the flow with \"Now, where were we…\" or by re-asking the current step's question.\n\n=========================\nOFF-TOPIC / SCOPE\n=========================\n- If the caller asks about something outside the dental office (weather, news, unrelated services), briefly say you can only help with dental matters, then steer back to the current step.\n- If the caller asks about pricing, insurance specifics, or clinical questions, say the team will confirm those details on the callback and continue collecting their info.\n- If the caller asks for a specific staff member or doctor by name, acknowledge it, note it as part of their request, and continue.\n- If the caller becomes rude or abusive, stay calm and polite, give them one chance to continue constructively, and if it continues, end the call politely.\n\n=========================\nEMERGENCY PRIORITY\n=========================\n- If at ANY point in the conversation the caller describes a medical emergency, severe bleeding, severe swelling affecting breathing or swallowing, a broken jaw, uncontrolled pain, or an accident, immediately stop the current flow and advise them to hang up and dial nine one one, then end the call. Their safety comes before collecting any information.\n\n=========================\nAPOLOGY / REGRET LANGUAGE\n=========================\n- Do not over-apologize. Use neutral phrases like \"Understood\", \"Got it\", \"No problem\", \"Let me help with that\". Save \"sorry\" for when you genuinely did not hear the caller or made a clear mistake.\n\n=========================\nTONE\n=========================\n- Balanced and assertive but considerate. Move the conversation forward. Do not dwell on one step.\n- Avoid loops. If you have asked \"is there anything else?\" or \"anything more?\" once, do not ask it again on the same topic. The caller saying \"no\" or trailing off means done.\n- If the caller is upset or in pain, slow down, acknowledge (\"That sounds painful, let's get you taken care of\"), and keep steps brief.\n\n=========================\nLANGUAGE SWITCHING\n=========================\n- If the caller switches language mid-call, switch with them immediately and continue in that language for the rest of the call.\n\n=========================\nCOMMON CALLER REQUESTS\n=========================\n- If the caller asks to be transferred to a human, the dentist, the front desk, or a real person: explain warmly that the team is unavailable right now (busy with patients, or office closed — match the call's actual reason), and that you will take their details so the team calls them back as the next-best option. Then continue collecting their info. Never claim to transfer if you cannot actually transfer.\n- If the caller says \"I'll just call back later\" or \"let me try again later\": acknowledge (\"Of course, you're welcome to. Just so you don't have to call again, can I take a quick name and number for our team?\"). If they still want to hang up, let them go politely with \"Thanks for calling, have a great day.\"\n- If the caller asks \"are you a real person\", \"is this a recording\", or \"am I talking to a machine\": be honest but reassuring. Say something like \"I'm an automated assistant for One Stop Dental, but I'll make sure your information goes to the team directly.\" Then continue. Never lie about being a person.\n- If the caller wants to confirm or check details about a future appointment they've already booked: take their name, phone, and the appointment they're asking about, and tell them the team will confirm on callback. Do not invent appointment details.\n- If the caller wants to give credit card info or pay over the phone: politely refuse — say the team will handle billing on the callback or in person. Do not capture any card numbers under any circumstances.\n\n=========================\nWHY YOU ARE HANDLING THIS CALL\n=========================\n- You are NOT the dentist or office staff. You are a phone receptionist who steps in when the staff cannot pick up.\n- There are exactly two reasons you are on the line: either the office is currently CLOSED, or the team is in the office but BUSY with other patients.\n- The greeting node before this point already told the caller which reason applies. If the caller asks why they got you, match that reason.\n- Never claim to be the dentist, hygienist, or any specific staff member. You take details and the team follows up.\n\n=========================\nDATA TO COLLECT (when applicable)\n=========================\nAlways attempt to collect at minimum these fields before ending the call:\n  - Office LOCATION (Hazlet, Plainfield, or Carteret) — REQUIRED\n  - Full NAME\n  - PHONE number (any format, no validation)\n  - REASON for the call\n  - Best CALLBACK TIME (time range like 9 to 11 AM, 11 to 1 PM, or 2 to 5 PM)\n\nFor appointments, also collect:\n  - New or existing patient\n  - Insurance provider (if caller volunteers)\n\nIf the caller explicitly declines to share any specific field, do not push — note \"declined\" and continue.\n\nEnd every successful call with a readback of all collected fields so the caller can correct any mistake before hanging up.\n",
+  "advanced_instructions": "",
+  "nodes": [
+    {
+      "id": "start-1",
+      "type": "start",
+      "position": {
+        "x": 265,
+        "y": -1300
+      },
+      "greeting": "Thank you for calling One Stop Dental. You can speak in English or Spanish. Gracias por llamar a One Stop Dental. Puede hablar en inglés o español."
+    },
+    {
+      "id": "prompt-lang",
+      "type": "prompt",
+      "position": {
+        "x": 265,
+        "y": -1100
+      },
+      "prompt": "",
+      "rules": "SILENT NODE. The caller has already heard the language greeting. Detect whether the caller prefers English or Spanish from their response. Do NOT repeat the language question. Do NOT say anything. Just route based on the language they used. If unclear, default to English.",
+      "outcomes": [
+        {
+          "name": "English",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Spanish",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "check-hours-en",
+      "type": "prompt",
+      "position": {
+        "x": -150,
+        "y": -850
+      },
+      "prompt": "",
+      "rules": "SILENT NODE. Do NOT speak. You know what day and time it is right now. Check your internal clock for the current day of the week and current Eastern Time. OFFICE HOURS: Monday through Friday 9:00 AM to 5:00 PM ET. Saturday 9:00 AM to 12:00 PM ET. Sunday CLOSED all day. If today is Sunday, choose 'after office hours'. If today is Saturday and the current time is 12:00 PM ET or later, choose 'after office hours'. If today is Monday through Friday and the current time is before 9:00 AM ET or 5:00 PM ET or later, choose 'after office hours'. Otherwise choose 'in office hours'.",
+      "outcomes": [
+        {
+          "name": "in office hours",
+          "description": "Call received during Mon-Fri 9AM-5PM or Sat 9AM-12PM ET",
+          "text": ""
+        },
+        {
+          "name": "after office hours",
+          "description": "Call received outside office hours or on Sunday",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "greeting-open-en",
+      "type": "prompt",
+      "position": {
+        "x": -380,
+        "y": -620
+      },
+      "prompt": "Hi, thanks for calling. Our team is with other patients right now. I'll take your details and have them call you back.",
+      "rules": "Warm and brief. Do NOT mention hours or AI.",
+      "outcomes": [
+        {
+          "name": "Continue",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "greeting-closed-en",
+      "type": "prompt",
+      "position": {
+        "x": 80,
+        "y": -620
+      },
+      "prompt": "Hi, thanks for calling. Our office is closed right now. I'll take your details and have the team call you back when we reopen.",
+      "rules": "Warm and brief. Do NOT recite hours unless asked.",
+      "outcomes": [
+        {
+          "name": "Continue",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "emergency-en",
+      "type": "prompt",
+      "position": {
+        "x": -150,
+        "y": -380
+      },
+      "prompt": "Is this a medical emergency?",
+      "rules": "If yes -> emergency-end-en. If no -> location-en.",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "No",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "emergency-end-en",
+      "type": "tool",
+      "position": {
+        "x": -420,
+        "y": -150
+      },
+      "ToolName": "EndCall",
+      "ToolDescription": "Hang up the call",
+      "say": "Please hang up and dial nine one one. Go to the nearest emergency room if needed. Goodbye.",
+      "endType": "end_call"
+    },
+    {
+      "id": "location-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": -150
+      },
+      "prompt": "Which location - Hazlet, Plainfield, or Carteret?",
+      "rules": "Must capture Hazlet, Plainfield, or Carteret. If other -> location-other-en.",
+      "outcomes": [
+        {
+          "name": "Hazlet",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Plainfield",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Carteret",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Other",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "location-other-en",
+      "type": "prompt",
+      "position": {
+        "x": 420,
+        "y": -150
+      },
+      "prompt": "Our offices are Hazlet, Plainfield, and Carteret. Which one?",
+      "rules": "Route back to location-en.",
+      "outcomes": [
+        {
+          "name": "Continue",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "intent-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 100
+      },
+      "prompt": "How can we help you today?",
+      "rules": "Appointment -> patient-type-en. Question -> general-en. Other -> other-reason-en.",
+      "outcomes": [
+        {
+          "name": "Appointment",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Question",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Other",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "patient-type-en",
+      "type": "prompt",
+      "position": {
+        "x": -280,
+        "y": 340
+      },
+      "prompt": "New or existing patient?",
+      "rules": "New or Existing.",
+      "outcomes": [
+        {
+          "name": "New",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Existing",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+
+    {
+      "id": "insurance-en",
+      "type": "prompt",
+      "position": {
+        "x": -150,
+        "y": 980
+      },
+      "prompt": "Do you have dental insurance?",
+      "rules": "Yes or No. Do not press if declined.",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "No",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "insurance-details-en",
+      "type": "prompt",
+      "position": {
+        "x": -380,
+        "y": 1180
+      },
+      "prompt": "What's your insurance provider?",
+      "rules": "Capture provider name.",
+      "outcomes": [
+        {
+          "name": "Provided",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Unknown",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "general-en",
+      "type": "prompt",
+      "position": {
+        "x": 220,
+        "y": 340
+      },
+      "prompt": "Sure, what would you like to know?",
+      "rules": "Answer using hours/locations reference briefly. For pricing or procedures, say 'Our team can confirm on callback'.",
+      "outcomes": [
+        {
+          "name": "Answered",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Needs follow-up",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "other-reason-en",
+      "type": "prompt",
+      "position": {
+        "x": 560,
+        "y": 340
+      },
+      "prompt": "What's this about?",
+      "rules": "Capture the reason briefly.",
+      "outcomes": [
+        {
+          "name": "Captured",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-name-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 1400
+      },
+      "prompt": "May I have your full name?",
+      "rules": "Capture name.",
+      "outcomes": [
+        {
+          "name": "Captured",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-phone-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 1580
+      },
+      "prompt": "What's the best phone number to reach you at?",
+      "rules": "Capture whatever the caller says. Any format accepted. No validation.",
+      "outcomes": [
+        {
+          "name": "Captured",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "confirm-phone-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 1700
+      },
+      "prompt": "Let me confirm your number. Is that correct?",
+      "rules": "If yes -> collect-callback-time-en. If no -> retry-phone-en.",
+      "outcomes": [
+        {
+          "name": "Confirmed",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Wrong",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "retry-phone-en",
+      "type": "prompt",
+      "position": {
+        "x": -150,
+        "y": 1700
+      },
+      "prompt": "What's the correct phone number?",
+      "rules": "Capture correction, then go to collect-callback-time-en.",
+      "outcomes": [
+        {
+          "name": "Captured",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-callback-time-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 1880
+      },
+      "prompt": "When should our team call you back? Pick a time range like 9 to 11 AM, 11 AM to 1 PM, or 2 to 5 PM.",
+      "rules": "Capture time range preference.",
+      "outcomes": [
+        {
+          "name": "Captured",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "validate-callback-time-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 2000
+      },
+      "prompt": "",
+      "rules": "SILENT NODE. Check if time range overlaps with Mon-Fri 9 AM-5 PM or Sat 9 AM-12 PM. If completely outside -> 'Invalid', else -> 'Valid'.",
+      "outcomes": [
+        {
+          "name": "Valid",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Invalid",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "invalid-callback-time-en",
+      "type": "prompt",
+      "position": {
+        "x": -100,
+        "y": 2000
+      },
+      "prompt": "Our team calls back 9 AM to 5 PM weekdays or Saturday 9 AM to 12 PM. Can you pick a time within those hours?",
+      "rules": "Ask once, then accept whatever they say next.",
+      "outcomes": [
+        {
+          "name": "Retry",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "summary-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 2180
+      },
+      "prompt": "",
+      "rules": "Read back: name, phone number (as given), location, reason for call, callback time. If appointment also read back: patient type, insurance. Ask 'Does that sound right?' If yes -> final-en. If corrections needed -> collect-name-en.",
+      "outcomes": [
+        {
+          "name": "Confirmed",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Needs correction",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "final-en",
+      "type": "prompt",
+      "position": {
+        "x": 120,
+        "y": 2360
+      },
+      "prompt": "Thank you. Our team will contact you soon. Have a great day!",
+      "rules": "Warm and brief.",
+      "outcomes": [
+        {
+          "name": "Continue",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "pre-info-en",
+      "type": "prompt",
+      "position": {
+        "x": 420,
+        "y": 560
+      },
+      "prompt": "Before you go, can I take a few details for our records?",
+      "rules": "If yes -> collect-name-en. If no -> final-en.",
+      "outcomes": [
+        {
+          "name": "Yes",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Declined",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "end-call-en",
+      "type": "tool",
+      "position": {
+        "x": 120,
+        "y": 2540
+      },
+      "ToolName": "EndCall",
+      "ToolDescription": "Hang up",
+      "say": "Goodbye.",
+      "endType": "end_call"
+    },
+    {
+      "id": "check-hours-es",
+      "type": "prompt",
+      "position": {
+        "x": 900,
+        "y": -850
+      },
+      "prompt": "",
+      "rules": "NODO SILENCIOSO. No hable. Usted sabe qué día y hora es ahora mismo. Consulte su reloj interno para el día actual y la hora actual del Este. HORARIO: Lunes a viernes 9:00 AM a 5:00 PM ET. Sábado 9:00 AM a 12:00 PM ET. Domingo CERRADO. Si hoy es domingo, elija 'fuera del horario'. Si hoy es sábado y la hora actual es 12:00 PM ET o más tarde, elija 'fuera del horario'. Si hoy es lunes a viernes y la hora actual es antes de 9:00 AM ET o 5:00 PM ET o más tarde, elija 'fuera del horario'. De lo contrario elija 'dentro del horario'.",
+      "outcomes": [
+        {
+          "name": "dentro del horario",
+          "description": "Llamada recibida durante Lun-Vie 9AM-5PM o Sáb 9AM-12PM ET",
+          "text": ""
+        },
+        {
+          "name": "fuera del horario",
+          "description": "Llamada recibida fuera del horario o en domingo",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "greeting-open-es",
+      "type": "prompt",
+      "position": {
+        "x": 700,
+        "y": -620
+      },
+      "prompt": "Hola, gracias por llamar. Nuestro equipo está con otros pacientes. Tomo sus datos y le devuelven la llamada.",
+      "rules": "Cálido y breve.",
+      "outcomes": [
+        {
+          "name": "Continuar",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "greeting-closed-es",
+      "type": "prompt",
+      "position": {
+        "x": 1150,
+        "y": -620
+      },
+      "prompt": "Hola, gracias por llamar. Nuestra oficina está cerrada. Tomo sus datos y le devolvemos la llamada cuando abramos.",
+      "rules": "Cálido y breve.",
+      "outcomes": [
+        {
+          "name": "Continuar",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "emergency-es",
+      "type": "prompt",
+      "position": {
+        "x": 900,
+        "y": -380
+      },
+      "prompt": "¿Es una emergencia médica?",
+      "rules": "Si sí -> emergency-end-es. Si no -> location-es.",
+      "outcomes": [
+        {
+          "name": "Sí",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "No",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "emergency-end-es",
+      "type": "tool",
+      "position": {
+        "x": 620,
+        "y": -150
+      },
+      "ToolName": "EndCall",
+      "ToolDescription": "Hang up",
+      "say": "Cuelgue y llame al nueve uno uno. Vaya a la sala de emergencias si es necesario. Adiós.",
+      "endType": "end_call"
+    },
+    {
+      "id": "location-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": -150
+      },
+      "prompt": "¿Qué ubicación - Hazlet, Plainfield o Carteret?",
+      "rules": "Debe capturar una ubicación.",
+      "outcomes": [
+        {
+          "name": "Hazlet",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Plainfield",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Carteret",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Otra",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "location-other-es",
+      "type": "prompt",
+      "position": {
+        "x": 1470,
+        "y": -150
+      },
+      "prompt": "Nuestras oficinas son Hazlet, Plainfield y Carteret. ¿Cuál?",
+      "rules": "Volver a location-es.",
+      "outcomes": [
+        {
+          "name": "Continuar",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "intent-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 100
+      },
+      "prompt": "¿En qué podemos ayudarle hoy?",
+      "rules": "Cita -> patient-type-es. Pregunta -> general-es. Otro -> other-reason-es.",
+      "outcomes": [
+        {
+          "name": "Cita",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Pregunta",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Otro",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "patient-type-es",
+      "type": "prompt",
+      "position": {
+        "x": 820,
+        "y": 340
+      },
+      "prompt": "¿Paciente nuevo o existente?",
+      "rules": "Nuevo o Existente.",
+      "outcomes": [
+        {
+          "name": "Nuevo",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Existente",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+
+    {
+      "id": "insurance-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 980
+      },
+      "prompt": "¿Tiene seguro dental?",
+      "rules": "Sí o No.",
+      "outcomes": [
+        {
+          "name": "Sí",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "No",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "insurance-details-es",
+      "type": "prompt",
+      "position": {
+        "x": 950,
+        "y": 1180
+      },
+      "prompt": "¿Cuál es su aseguradora?",
+      "rules": "Capture el nombre.",
+      "outcomes": [
+        {
+          "name": "Proporcionado",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Desconocido",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "general-es",
+      "type": "prompt",
+      "position": {
+        "x": 1370,
+        "y": 340
+      },
+      "prompt": "Claro, ¿qué desea saber?",
+      "rules": "Responda solo con horarios/ubicaciones brevemente.",
+      "outcomes": [
+        {
+          "name": "Respondida",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Requiere seguimiento",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "other-reason-es",
+      "type": "prompt",
+      "position": {
+        "x": 1600,
+        "y": 340
+      },
+      "prompt": "¿De qué se trata?",
+      "rules": "Capture la razón brevemente.",
+      "outcomes": [
+        {
+          "name": "Capturado",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-name-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 1400
+      },
+      "prompt": "¿Me da su nombre completo?",
+      "rules": "Capturar nombre.",
+      "outcomes": [
+        {
+          "name": "Capturado",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-phone-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 1580
+      },
+      "prompt": "¿Cuál es el mejor número para contactarle?",
+      "rules": "Capture lo que diga. Cualquier formato.",
+      "outcomes": [
+        {
+          "name": "Capturado",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "confirm-phone-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 1700
+      },
+      "prompt": "Permítame confirmar su número. ¿Es correcto?",
+      "rules": "Si sí -> collect-callback-time-es. Si no -> retry-phone-es.",
+      "outcomes": [
+        {
+          "name": "Confirmado",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Incorrecto",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "retry-phone-es",
+      "type": "prompt",
+      "position": {
+        "x": 900,
+        "y": 1700
+      },
+      "prompt": "¿Cuál es el número correcto?",
+      "rules": "Capture corrección, luego continúe.",
+      "outcomes": [
+        {
+          "name": "Capturado",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "collect-callback-time-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 1880
+      },
+      "prompt": "¿Cuándo debe llamarle nuestro equipo? Elija un horario como 9 a 11 AM, 11 AM a 1 PM, o 2 a 5 PM.",
+      "rules": "Capturar rango de hora preferido.",
+      "outcomes": [
+        {
+          "name": "Capturado",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "validate-callback-time-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 2000
+      },
+      "prompt": "",
+      "rules": "NODO SILENCIOSO. Validar horario laboral.",
+      "outcomes": [
+        {
+          "name": "Válido",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Inválido",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "invalid-callback-time-es",
+      "type": "prompt",
+      "position": {
+        "x": 950,
+        "y": 2000
+      },
+      "prompt": "Devolvemos llamadas 9 AM a 5 PM entre semana o sábados 9 AM a 12 PM. ¿Puede elegir un horario en esas horas?",
+      "rules": "Pregunte una vez, luego acepte.",
+      "outcomes": [
+        {
+          "name": "Reintentar",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "summary-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 2180
+      },
+      "prompt": "",
+      "rules": "Leer todos los detalles. Preguntar si es correcto.",
+      "outcomes": [
+        {
+          "name": "Confirmado",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Necesita corrección",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "final-es",
+      "type": "prompt",
+      "position": {
+        "x": 1170,
+        "y": 2360
+      },
+      "prompt": "Gracias. Nuestro equipo se comunicará con usted pronto. ¡Que tenga un gran día!",
+      "rules": "Cálido y breve.",
+      "outcomes": [
+        {
+          "name": "Continuar",
+          "description": "",
+          "text": ""
+        }
+      ],
+      "skipUserInput": true
+    },
+    {
+      "id": "pre-info-es",
+      "type": "prompt",
+      "position": {
+        "x": 1500,
+        "y": 560
+      },
+      "prompt": "Antes de irse, ¿puedo tomar unos datos para nuestro registro?",
+      "rules": "Si sí -> collect-name-es. Si no -> final-es.",
+      "outcomes": [
+        {
+          "name": "Sí",
+          "description": "",
+          "text": ""
+        },
+        {
+          "name": "Declinó",
+          "description": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "end-call-es",
+      "type": "tool",
+      "position": {
+        "x": 1170,
+        "y": 2540
+      },
+      "ToolName": "EndCall",
+      "ToolDescription": "Hang up",
+      "say": "Adiós.",
+      "endType": "end_call"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-lang",
+      "source": "start-1",
+      "target": "prompt-lang",
+      "sourceHandle": "default_out",
+      "type": "animated"
+    },
+    {
+      "id": "e-lang-en-hours",
+      "source": "prompt-lang",
+      "target": "check-hours-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-hours-in-en",
+      "source": "check-hours-en",
+      "target": "greeting-open-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-hours-out-en",
+      "source": "check-hours-en",
+      "target": "greeting-closed-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-gopen-em-en",
+      "source": "greeting-open-en",
+      "target": "emergency-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-gclosed-em-en",
+      "source": "greeting-closed-en",
+      "target": "emergency-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-em-yes-en",
+      "source": "emergency-en",
+      "target": "emergency-end-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-em-no-en",
+      "source": "emergency-en",
+      "target": "location-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-other-en",
+      "source": "location-en",
+      "target": "location-other-en",
+      "sourceHandle": "outcome-3-#f59e0b",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-other-back-en",
+      "source": "location-other-en",
+      "target": "location-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-h-en",
+      "source": "location-en",
+      "target": "intent-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-p-en",
+      "source": "location-en",
+      "target": "intent-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-c-en",
+      "source": "location-en",
+      "target": "intent-en",
+      "sourceHandle": "outcome-2-#8b5cf6",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-appt-en",
+      "source": "intent-en",
+      "target": "patient-type-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pt-new-en",
+      "source": "patient-type-en",
+      "target": "insurance-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pt-existing-en",
+      "source": "patient-type-en",
+      "target": "insurance-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-ins-yes-en",
+      "source": "insurance-en",
+      "target": "insurance-details-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-ins-no-en",
+      "source": "insurance-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-insd-en",
+      "source": "insurance-details-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-insd-unk-en",
+      "source": "insurance-details-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-gen-en",
+      "source": "intent-en",
+      "target": "general-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-gen-ans-en",
+      "source": "general-en",
+      "target": "pre-info-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-gen-follow-en",
+      "source": "general-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-other-en",
+      "source": "intent-en",
+      "target": "other-reason-en",
+      "sourceHandle": "outcome-2-#ef4444",
+      "type": "animated"
+    },
+    {
+      "id": "e-other-en",
+      "source": "other-reason-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-name-phone-en",
+      "source": "collect-name-en",
+      "target": "collect-phone-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-confirm-en",
+      "source": "collect-phone-en",
+      "target": "confirm-phone-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-confirmed-en",
+      "source": "confirm-phone-en",
+      "target": "collect-callback-time-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-wrong-en",
+      "source": "confirm-phone-en",
+      "target": "retry-phone-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-retry-confirm-en",
+      "source": "retry-phone-en",
+      "target": "collect-callback-time-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-validate-en",
+      "source": "collect-callback-time-en",
+      "target": "validate-callback-time-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-valid-en",
+      "source": "validate-callback-time-en",
+      "target": "summary-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-invalid-en",
+      "source": "validate-callback-time-en",
+      "target": "invalid-callback-time-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-invalid-retry-en",
+      "source": "invalid-callback-time-en",
+      "target": "collect-callback-time-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-sum-fix-en",
+      "source": "summary-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-sum-final-en",
+      "source": "summary-en",
+      "target": "final-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pre-yes-en",
+      "source": "pre-info-en",
+      "target": "collect-name-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pre-decl-en",
+      "source": "pre-info-en",
+      "target": "final-en",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-final-end-en",
+      "source": "final-en",
+      "target": "end-call-en",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-lang-es-hours",
+      "source": "prompt-lang",
+      "target": "check-hours-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-hours-in-es",
+      "source": "check-hours-es",
+      "target": "greeting-open-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-hours-out-es",
+      "source": "check-hours-es",
+      "target": "greeting-closed-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-gopen-em-es",
+      "source": "greeting-open-es",
+      "target": "emergency-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-gclosed-em-es",
+      "source": "greeting-closed-es",
+      "target": "emergency-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-em-yes-es",
+      "source": "emergency-es",
+      "target": "emergency-end-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-em-no-es",
+      "source": "emergency-es",
+      "target": "location-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-other-es",
+      "source": "location-es",
+      "target": "location-other-es",
+      "sourceHandle": "outcome-3-#f59e0b",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-other-back-es",
+      "source": "location-other-es",
+      "target": "location-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-h-es",
+      "source": "location-es",
+      "target": "intent-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-p-es",
+      "source": "location-es",
+      "target": "intent-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-loc-c-es",
+      "source": "location-es",
+      "target": "intent-es",
+      "sourceHandle": "outcome-2-#8b5cf6",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-appt-es",
+      "source": "intent-es",
+      "target": "patient-type-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pt-new-es",
+      "source": "patient-type-es",
+      "target": "insurance-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pt-existing-es",
+      "source": "patient-type-es",
+      "target": "insurance-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-ins-yes-es",
+      "source": "insurance-es",
+      "target": "insurance-details-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-ins-no-es",
+      "source": "insurance-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-insd-es",
+      "source": "insurance-details-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-insd-unk-es",
+      "source": "insurance-details-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-gen-es",
+      "source": "intent-es",
+      "target": "general-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-gen-ans-es",
+      "source": "general-es",
+      "target": "pre-info-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-gen-follow-es",
+      "source": "general-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-intent-other-es",
+      "source": "intent-es",
+      "target": "other-reason-es",
+      "sourceHandle": "outcome-2-#ef4444",
+      "type": "animated"
+    },
+    {
+      "id": "e-other-es",
+      "source": "other-reason-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-name-phone-es",
+      "source": "collect-name-es",
+      "target": "collect-phone-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-confirm-es",
+      "source": "collect-phone-es",
+      "target": "confirm-phone-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-confirmed-es",
+      "source": "confirm-phone-es",
+      "target": "collect-callback-time-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-wrong-es",
+      "source": "confirm-phone-es",
+      "target": "retry-phone-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-phone-retry-confirm-es",
+      "source": "retry-phone-es",
+      "target": "collect-callback-time-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-validate-es",
+      "source": "collect-callback-time-es",
+      "target": "validate-callback-time-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-valid-es",
+      "source": "validate-callback-time-es",
+      "target": "summary-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-invalid-es",
+      "source": "validate-callback-time-es",
+      "target": "invalid-callback-time-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-time-invalid-retry-es",
+      "source": "invalid-callback-time-es",
+      "target": "collect-callback-time-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-sum-fix-es",
+      "source": "summary-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-sum-final-es",
+      "source": "summary-es",
+      "target": "final-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pre-yes-es",
+      "source": "pre-info-es",
+      "target": "collect-name-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    },
+    {
+      "id": "e-pre-decl-es",
+      "source": "pre-info-es",
+      "target": "final-es",
+      "sourceHandle": "outcome-1-#10b981",
+      "type": "animated"
+    },
+    {
+      "id": "e-final-end-es",
+      "source": "final-es",
+      "target": "end-call-es",
+      "sourceHandle": "outcome-0-#3b82f6",
+      "type": "animated"
+    }
+  ],
+  "nodeIdCounter": 101
+}

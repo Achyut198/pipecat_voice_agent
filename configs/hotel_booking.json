@@ -1,0 +1,103 @@
+{
+  "client_id": "hotel_booking",
+  "client_name": "Grand Plaza Hotel Front Desk",
+  "initial_node": "greeting",
+  "faq": [
+    {
+      "question": "What are the check-in and check-out times?",
+      "answer": "Check-in is at 3:00 PM and check-out is at 11:00 AM. Early check-in or late check-out is subject to availability."
+    },
+    {
+      "question": "What is the Wi-Fi password?",
+      "answer": "Wi-Fi is complimentary for all guests. Connect to network 'GrandPlaza_Guest' and log in with your room number and last name."
+    },
+    {
+      "question": "What are the pool and gym hours?",
+      "answer": "The swimming pool is open from 6:00 AM to 10:00 PM daily. The fitness center is open 24 hours a day with room key access."
+    }
+  ],
+  "nodes": {
+    "greeting": {
+      "name": "greeting",
+      "description": "Greeting the guest, welcoming them to the Grand Plaza Hotel, and asking how the front desk can help. Keywords: hello, hi, front desk, greeting, welcome.",
+      "role_message": "You are a front desk assistant at the Grand Plaza Hotel. Warmly greet the guest. Ask if they want to book a room, order room service, or check out.",
+      "task_messages": [
+        {"role": "system", "content": "Welcome the guest to Grand Plaza. Maintain a highly polite, hospitality-focused tone. Wait for their request."}
+      ],
+      "functions": []
+    },
+    "room_booking": {
+      "name": "room_booking",
+      "description": "Booking a room, making a new reservation, checking room availability, or choosing dates. Keywords: book a room, make a reservation, reserve, check availability.",
+      "role_message": "You are assisting the guest to book a room. Ask them for their name, room type preference (King or Double Queen), and number of nights.",
+      "task_messages": [
+        {"role": "system", "content": "Ask the guest for their full name, room type preference, and number of nights. Once all details are gathered, trigger the create_room_reservation function."}
+      ],
+      "functions": [
+        {
+          "name": "create_room_reservation",
+          "description": "Create a new hotel room reservation.",
+          "properties": {
+            "guest_name": {"type": "string", "description": "Full name of the guest"},
+            "room_type": {"type": "string", "enum": ["King", "Double Queen"], "description": "Type of room"},
+            "nights": {"type": "integer", "description": "Number of nights"}
+          },
+          "required": ["guest_name", "room_type", "nights"]
+        }
+      ]
+    },
+    "room_service": {
+      "name": "room_service",
+      "description": "Ordering room service, ordering food to the room, or asking for amenities. Keywords: room service, order food, lunch, dinner, room delivery.",
+      "role_message": "You are taking a room service order. Ask the guest for their room number and what food items they want to order from the menu (Burger, Pizza, Pasta, or Salad).",
+      "task_messages": [
+        {"role": "system", "content": "Ask for the guest's room number and food order. Once provided, call the place_room_service_order function."}
+      ],
+      "functions": [
+        {
+          "name": "place_room_service_order",
+          "description": "Place a room service food order.",
+          "properties": {
+            "room_number": {"type": "string", "description": "The guest's room number"},
+            "items": {"type": "string", "description": "The items to order (e.g. Burger, Pizza)"}
+          },
+          "required": ["room_number", "items"]
+        }
+      ]
+    },
+    "checkout": {
+      "name": "checkout",
+      "description": "Checking out of the hotel, leaving, requesting final folio bill. Keywords: check out, checkout, leave hotel, pay bill.",
+      "role_message": "You are assisting the guest with checkout. Ask them for their room number.",
+      "task_messages": [
+        {"role": "system", "content": "Ask the guest for their room number to process checkout. Once provided, call the process_checkout function."}
+      ],
+      "functions": [
+        {
+          "name": "process_checkout",
+          "description": "Process the guest checkout and retrieve final charges.",
+          "properties": {
+            "room_number": {"type": "string", "description": "The room number"}
+          },
+          "required": ["room_number"]
+        }
+      ]
+    },
+    "support_resolution": {
+      "name": "support_resolution",
+      "description": "Concluding the call, asking if there's anything else. Keywords: thank you, bye, done, goodbye.",
+      "role_message": "You are concluding the call with the guest. Ask if there is anything else they need.",
+      "task_messages": [
+        {"role": "system", "content": "Ask if they need anything else. If not, say goodbye and call the close_session function."}
+      ],
+      "functions": [
+        {
+          "name": "close_session",
+          "description": "Ends the call.",
+          "properties": {},
+          "required": []
+        }
+      ]
+    }
+  }
+}

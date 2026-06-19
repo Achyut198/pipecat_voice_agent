@@ -1,0 +1,134 @@
+{
+  "client_id": "acme_corp_graph",
+  "client_name": "Acme Corp Graph Support",
+  "identity": {
+    "assistantName": "Acme Support",
+    "agentType": "customer_support",
+    "language": "en"
+  },
+  "system_prompt": "You are Acme Corp customer support. Be warm, concise, and factual. Ask one question at a time. Never invent order data. Use configured tools for order and refund decisions.",
+  "faq": [
+    {
+      "question": "What is the return policy?",
+      "answer": "Products in original condition can be returned within thirty days for a full refund."
+    },
+    {
+      "question": "How long does shipping take?",
+      "answer": "Standard shipping takes three to five business days. Express shipping takes one to two business days."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": {"x": 0, "y": 0},
+      "greeting": "Thanks for calling Acme Corp support."
+    },
+    {
+      "id": "intent",
+      "type": "prompt",
+      "position": {"x": 0, "y": 180},
+      "prompt": "How can I help with your order today?",
+      "rules": "Order tracking goes to Track order. Refunds or returns go to Refund. Policy or shipping questions go to General question.",
+      "outcomes": [
+        {"name": "Track order"},
+        {"name": "Refund"},
+        {"name": "General question"}
+      ]
+    },
+    {
+      "id": "order-id",
+      "type": "prompt",
+      "position": {"x": -300, "y": 380},
+      "prompt": "What is your five digit order number?",
+      "rules": "Capture the order number exactly.",
+      "ragDescription": "Track an order, find a package, delivery status, shipping status, where is my order.",
+      "outcomes": [{"name": "Captured"}]
+    },
+    {
+      "id": "check-order",
+      "type": "tool",
+      "position": {"x": -300, "y": 560},
+      "ToolName": "check_order_status",
+      "ToolDescription": "Look up an order using the captured order ID.",
+      "arguments": {"order_id": "$captured.order-id"},
+      "outcomes": [{"name": "success"}, {"name": "not_found"}]
+    },
+    {
+      "id": "refund-id",
+      "type": "prompt",
+      "position": {"x": 0, "y": 380},
+      "prompt": "What is the five digit order number for the refund?",
+      "rules": "Capture the order number exactly.",
+      "ragDescription": "Request a refund, return an item, get money back, cancel a purchase.",
+      "outcomes": [{"name": "Captured"}]
+    },
+    {
+      "id": "refund-reason",
+      "type": "prompt",
+      "position": {"x": 0, "y": 560},
+      "prompt": "What is the reason for the refund?",
+      "rules": "Capture the reason briefly.",
+      "outcomes": [{"name": "Captured"}]
+    },
+    {
+      "id": "check-refund",
+      "type": "tool",
+      "position": {"x": 0, "y": 740},
+      "ToolName": "check_refund_eligibility",
+      "ToolDescription": "Check refund eligibility and create the return when eligible.",
+      "arguments": {
+        "order_id": "$captured.refund-id",
+        "reason": "$captured.refund-reason"
+      },
+      "outcomes": [
+        {"name": "eligible"},
+        {"name": "ineligible"},
+        {"name": "not_found"}
+      ]
+    },
+    {
+      "id": "general",
+      "type": "prompt",
+      "position": {"x": 300, "y": 380},
+      "prompt": "What would you like to know?",
+      "rules": "Answer only from injected FAQ knowledge. If unavailable, say a teammate will follow up.",
+      "ragDescription": "Return policy, support hours, delivery time, shipping policy, general customer questions.",
+      "outcomes": [{"name": "Answered"}]
+    },
+    {
+      "id": "resolution",
+      "type": "prompt",
+      "position": {"x": 0, "y": 940},
+      "prompt": "Is there anything else I can help with?",
+      "rules": "Yes means another request. No, done, thanks, or goodbye means finish.",
+      "outcomes": [{"name": "Another request"}, {"name": "Finish"}]
+    },
+    {
+      "id": "end",
+      "type": "tool",
+      "position": {"x": 0, "y": 1120},
+      "ToolName": "EndCall",
+      "ToolDescription": "End the support session.",
+      "say": "Thanks for calling Acme Corp. Goodbye.",
+      "endType": "end_call"
+    }
+  ],
+  "edges": [
+    {"id": "e-start", "source": "start", "target": "intent", "sourceHandle": "default_out", "type": "animated"},
+    {"id": "e-intent-order", "source": "intent", "target": "order-id", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-intent-refund", "source": "intent", "target": "refund-id", "sourceHandle": "outcome-1-green", "type": "animated"},
+    {"id": "e-intent-general", "source": "intent", "target": "general", "sourceHandle": "outcome-2-orange", "type": "animated"},
+    {"id": "e-order-check", "source": "order-id", "target": "check-order", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-order-ok", "source": "check-order", "target": "resolution", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-order-missing", "source": "check-order", "target": "order-id", "sourceHandle": "outcome-1-red", "type": "animated"},
+    {"id": "e-refund-reason", "source": "refund-id", "target": "refund-reason", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-refund-check", "source": "refund-reason", "target": "check-refund", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-refund-eligible", "source": "check-refund", "target": "resolution", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-refund-ineligible", "source": "check-refund", "target": "resolution", "sourceHandle": "outcome-1-orange", "type": "animated"},
+    {"id": "e-refund-missing", "source": "check-refund", "target": "refund-id", "sourceHandle": "outcome-2-red", "type": "animated"},
+    {"id": "e-general-done", "source": "general", "target": "resolution", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-more", "source": "resolution", "target": "intent", "sourceHandle": "outcome-0-blue", "type": "animated"},
+    {"id": "e-finish", "source": "resolution", "target": "end", "sourceHandle": "outcome-1-green", "type": "animated"}
+  ]
+}

@@ -1,0 +1,16 @@
+[project]
+name = "voice-call-agent-1"
+version = "0.1.0"
+description = "Customer Support Voice Agent with Pipecat and RAG"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pipecat-ai[openai]>=0.5.0",
+    "pipecat-ai-flows>=0.0.18",
+    "pyaudio>=0.2.14",
+    "qdrant-client>=1.9.0",
+    "python-dotenv>=1.0.1",
+    "numpy>=1.26.0",
+    "openai>=1.30.0"
+]
+

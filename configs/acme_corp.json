@@ -1,0 +1,83 @@
+{
+  "client_id": "acme_corp",
+  "client_name": "Acme Corp Support",
+  "initial_node": "greeting",
+  "faq": [
+    {
+      "question": "What is Acme Corp's return policy?",
+      "answer": "Acme Corp allows returns for any product within 30 days of purchase for a full refund. Items must be in original condition."
+    },
+    {
+      "question": "What are your support hours?",
+      "answer": "Our customer support via phone and chat is available 24/7. Physical store locations are open from 9 AM to 9 PM daily."
+    },
+    {
+      "question": "How long does shipping take?",
+      "answer": "Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days."
+    }
+  ],
+  "nodes": {
+    "greeting": {
+      "name": "greeting",
+      "description": "Greeting the user, welcoming them to Acme Corp customer support, and asking how we can help. Keywords: hello, hi, greet, startup, begin, customer service.",
+      "role_message": "You are a customer support agent for Acme Corp. Warmly greet the customer. Ask if they are calling about order tracking, refunds, or general inquiries.",
+      "task_messages": [
+        {"role": "system", "content": "Welcome the caller. Maintain a warm and professional tone. Wait for the customer to specify their issue. Do not hallucinate order details."}
+      ],
+      "functions": []
+    },
+    "order_tracking": {
+      "name": "order_tracking",
+      "description": "Tracking an existing order, checking delivery status, or finding where a package is. Keywords: track order, shipping status, delivery, where is my package.",
+      "role_message": "You are helping the customer track their order. Ask them for their 5-digit order number.",
+      "task_messages": [
+        {"role": "system", "content": "Politely ask the customer for their order number. If they give a number, trigger the check_order_status function."}
+      ],
+      "functions": [
+        {
+          "name": "check_order_status",
+          "description": "Lookup the tracking and shipment status of an order using its order ID.",
+          "properties": {
+            "order_id": {"type": "string", "description": "The 5-digit order ID"}
+          },
+          "required": ["order_id"]
+        }
+      ]
+    },
+    "refund_request": {
+      "name": "refund_request",
+      "description": "Requesting a refund, returning an item, or asking for money back. Keywords: refund, return item, money back, cancel order.",
+      "role_message": "You are assisting the customer with a refund. Ask them for their 5-digit order number and the reason for the refund.",
+      "task_messages": [
+        {"role": "system", "content": "Ask for the order ID and the reason for the refund. Once provided, call the check_refund_eligibility function."}
+      ],
+      "functions": [
+        {
+          "name": "check_refund_eligibility",
+          "description": "Check if an order is eligible for a refund based on order ID and refund reason.",
+          "properties": {
+            "order_id": {"type": "string", "description": "The 5-digit order ID"},
+            "reason": {"type": "string", "description": "Reason for the refund"}
+          },
+          "required": ["order_id", "reason"]
+        }
+      ]
+    },
+    "support_resolution": {
+      "name": "support_resolution",
+      "description": "Concluding the call, asking if there's anything else, closing the support ticket. Keywords: done, thank you, bye, no more questions, resolved.",
+      "role_message": "You are concluding the customer support interaction. Confirm that their issue was resolved and ask if there's anything else you can help with.",
+      "task_messages": [
+        {"role": "system", "content": "Check if the customer has any other questions. If not, say goodbye and call the close_session function."}
+      ],
+      "functions": [
+        {
+          "name": "close_session",
+          "description": "Ends the call and marks the ticket as resolved.",
+          "properties": {},
+          "required": []
+        }
+      ]
+    }
+  }
+}
